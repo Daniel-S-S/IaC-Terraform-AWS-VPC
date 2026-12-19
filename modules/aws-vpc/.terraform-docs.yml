@@ -1,0 +1,31 @@
+# Output layout: tables for inputs/outputs
+formatter: "markdown table"
+
+# Which sections to generate, in order
+content: |-
+  {{ .Requirements }}
+
+  {{ .Resources }}
+
+  {{ .Inputs }}
+
+  {{ .Outputs }}
+
+output:
+  # File to write, relative to the module folder
+  file: README.md
+  # inject = only replace the text between the markers, keep anything you wrote around it
+  mode: inject
+  template: |-
+    <!-- BEGIN_TF_DOCS -->
+    {{ .Content }}
+    <!-- END_TF_DOCS -->
+
+# List required inputs first, then optional ones, alphabetically within each group
+sort:
+  enabled: true
+  by: required
+
+settings:
+  # No HTML anchors in headings, which keeps the Markdown clean
+  anchor: false

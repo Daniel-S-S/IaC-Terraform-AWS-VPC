@@ -1,0 +1,50 @@
+# Terraform working directories and caches
+**/.terraform/
+.terraform.d/
+
+# State (never commit; use a remote backend)
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+
+# Crash logs
+crash.log
+crash.*.log
+
+# Saved plans (can contain secrets)
+*.tfplan
+*.tfplan.json
+tfplan
+plan.out
+
+# Local overrides and CLI config
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+.terraform.lock.hcl.bak
+
+# Secrets and local-only variable files
+# (terraform.tfvars is NOT ignored: it holds non-secret per-env config)
+*.auto.tfvars
+*.auto.tfvars.json
+secrets.tfvars
+*.secret.tfvars
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.aws/
+
+# Tool caches
+.infracost/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+*~
