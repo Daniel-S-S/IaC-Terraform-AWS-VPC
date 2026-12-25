@@ -9,6 +9,12 @@ resource "aws_vpc" "main" {
   })
 
   lifecycle {
+
+    precondition {
+      condition     = length(local.overlapping_subnets) == 0
+      error_message = "Overlapping subnet CIDRs: ${join(", ", local.overlapping_subnets)}"
+    }
+
     # Cross-variable checks: fail at plan time with a clear message instead of an AWS API error.
     precondition {
       condition = alltrue([
